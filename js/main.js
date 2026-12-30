@@ -56,7 +56,7 @@ function drawVine(){
 }
 function grow(){
  if(!box||!path)return;
- const r=box.getBoundingClientRect(),y=Math.min(Math.max(innerHeight*.65-r.top,0),box.clientHeight);
+ const y=box.clientHeight;
  const len=L*y/box.clientHeight;path.style.strokeDashoffset=L-len;
  leaves.forEach(([e,p])=>e.classList.toggle('on',p<len));
  const ms=box.querySelectorAll('.moment');
