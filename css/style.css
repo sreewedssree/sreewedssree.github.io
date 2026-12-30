@@ -293,3 +293,12 @@ footer .mono{margin-bottom:14px}
 
 #celebrations{scroll-margin-top:96px}
 @media(min-width:737px){#celebrations{scroll-margin-top:70px}}
+
+/* compact wish form above the vine */
+.wishform{max-width:360px;margin:8px auto 24px;padding:12px 14px}
+.wishform h3{font-size:1.2rem;margin-bottom:6px}
+.wishform label{margin-bottom:8px;line-height:1.3}
+.wishform input[type=text],.wishform textarea{margin-top:4px;padding:7px 10px}
+.wishform .wnote{margin-top:6px}
+.end{text-align:center;margin:28px 0 4px}
+.hosts p.ml,.hosts p.hi{margin-top:0}
