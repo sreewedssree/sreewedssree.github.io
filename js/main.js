@@ -5,9 +5,25 @@ let saved='en';try{saved=localStorage.getItem('lang')||'en'}catch(e){}
 if(!['en','ml','hi'].includes(saved))saved='en';
 setLang(saved);lbs.forEach(b=>b.onclick=()=>{setLang(b.dataset.l);drawVine()});
 
-// music (starts only after a tap)
+// music: on by default. Phones block sound until the first tap, so it starts then
 const bgm=document.getElementById('bgm'),mb=document.getElementById('musicBtn');
-if(mb&&bgm)mb.onclick=()=>{if(bgm.paused){bgm.play().catch(()=>{});mb.textContent='Music: on'}else{bgm.pause();mb.textContent='Music: off'}};
+if(mb&&bgm){
+ const get=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
+ let off=get('musicOff')==='1';
+ const ui=()=>mb.classList.toggle('off',bgm.paused),play=()=>bgm.play().catch(()=>{}),start=e=>{if(!off&&bgm.paused&&!(e&&mb.contains(e.target)))play()};
+ bgm.addEventListener('play',ui);bgm.addEventListener('pause',ui);
+ bgm.currentTime=+get('musicTime')||0;
+ addEventListener('pagehide',()=>put('musicTime',bgm.currentTime));
+ mb.onclick=()=>{off=!bgm.paused;put('musicOff',off?'1':'0');off?bgm.pause():play()};
+ ['click','touchend','keydown'].forEach(n=>document.addEventListener(n,start,true));
+ start();
+}
+
+// header: underline Celebrations once you scroll down to it
+const cel=document.getElementById('celebrations');
+if(cel){const nl=document.querySelectorAll('nav a');
+ const spy=()=>{const on=cel.getBoundingClientRect().top<innerHeight*.5;nl[0].classList.toggle('here',!on);nl[1].classList.toggle('here',on)};
+ addEventListener('scroll',spy,{passive:true});addEventListener('load',spy);spy()}
 
 // countdown
 const cd=document.getElementById('countdown');
